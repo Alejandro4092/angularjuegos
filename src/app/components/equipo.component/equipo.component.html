@@ -1,0 +1,60 @@
+<div class="team-page" *ngIf="dataequipo && dataequipo.equipo">
+	<div class="team-header">
+		<img *ngIf="dataequipo.equipo.imagen; else fallback" [src]="dataequipo.equipo.imagen" alt="{{dataequipo.equipo.nombre}}" class="team-crest"/>
+		<ng-template #fallback>
+			<div class="crest-fallback"></div>
+		</ng-template>
+
+		<div class="team-info">
+			<h1 class="team-title">{{ dataequipo.equipo.nombre }}</h1>
+			<div class="team-meta">
+				<span class="team-champions">Champions: <strong>{{ dataequipo.equipo.champions }}</strong></span>
+				<a class="team-web" [href]="dataequipo.equipo.web" target="_blank" rel="noopener">Visitar web</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="team-body">
+		<section class="team-desc">
+			<h3>Descripción</h3>
+			<p>{{ dataequipo.equipo.descripcion }}</p>
+		</section>
+
+				<section class="team-players">
+						<h3>Jugadores</h3>
+					
+                        
+
+						<div class="players-table-wrap">
+							<table class="players-table">
+								<thead>
+									<tr>
+										<th></th>
+										<th>Nombre</th>
+										<th>Posición</th>
+									</tr>
+								</thead>
+                                @for(jugador of dataequipo.jugadores;track jugador){
+								<tbody>
+                                    
+									<tr>
+										<td class="td-crest">
+											<img  [src]="jugador.imagen" alt="{{jugador.nombre}}" class="player-img"/>
+											<ng-template #pfall>
+												<div class="player-fallback">{{ jugador.nombre.charAt(0) }}</div>
+											</ng-template>
+										</td>
+										<td class="td-name">{{ jugador.nombre }}</td>
+										<td class="td-pos">{{ jugador.posicion }}</td>
+									</tr>
+								</tbody>
+                            }
+							</table>
+						</div>
+
+						<!-- } -->
+				</section>
+	</div>
+</div>
+
+<div *ngIf="!dataequipo || !dataequipo.equipo" class="empty-state">Cargando información del equipo...</div>
